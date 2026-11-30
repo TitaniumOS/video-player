@@ -18,11 +18,11 @@
 #include <chrono>
 #include <cmath>
 
-using namespace cutefish;
-using namespace cutefish::ui;
+using namespace titanium;
+using namespace titanium::ui;
 using namespace std::chrono_literals;
 
-static const base::LogCategory cfVideo("cutefish.videoplayer.video", base::LogLevel::Warning);
+static const base::LogCategory cfVideo("titanium.videoplayer.video", base::LogLevel::Warning);
 
 static void* procAddress(void*, const char* name)
 {
