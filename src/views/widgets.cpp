@@ -253,13 +253,15 @@ void PillButton::layout()
 void PillButton::paint(Painter& painter)
 {
     const RectF rect = localRect();
+    // Softly rectangular, like the buttons of the rest of the desktop.
+    const double radius = Theme::current().mediumRadius;
     const Color highlight = Theme::current().highlight;
     Color fill;
     if (m_prominent)
         fill = highlight.withAlpha(m_pressed ? 0.8 * highlight.a / 255.0 : highlight.a / 255.0);
     else
         fill = white(m_pressed ? 0.3 : m_hovered ? 0.24 : 0.16);
-    painter.drawRoundedRect(rect, {rect.height / 2, 0, Corners::Circular}, fill);
+    painter.drawRoundedRect(rect, {radius, 0, Corners::Circular}, fill);
 }
 
 Tween::Tween(double value, std::chrono::milliseconds duration, Animation::Easing easing)
